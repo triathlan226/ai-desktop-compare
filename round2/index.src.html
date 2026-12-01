@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三個 AI 桌面版比較：進階題</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+/*STYLE*/
+<style>
+.media.fit{height:auto;background:transparent}
+.media.fit img,.media.fit video{width:100%;max-height:none;border-radius:10px}
+.media.fit .live{aspect-ratio:1440/900;height:auto;border-radius:10px}
+.media.second{margin-top:14px}
+.media.second img{height:auto;width:100%}
+.center .cmp{flex:none;margin:auto 0;align-items:start}
+.center .pts li{font-size:29px}
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:36px}
+.group h3{font-size:30px;font-weight:900;margin-bottom:16px}
+.group .task{margin-bottom:14px}
+.note{font-size:22px;color:var(--muted);margin-top:18px;line-height:1.6}
+.setting{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px}
+.setting .card{padding:30px}
+.setting .row{display:flex;justify-content:space-between;font-size:26px;padding:14px 0;border-bottom:1px solid var(--line)}
+.setting .row span{color:var(--muted)}
+.setting .up{color:var(--warn);font-weight:900}
+.vs{display:grid;grid-template-columns:260px 1fr 1fr 1fr;margin-top:36px;font-size:26px}
+.vs div{padding:18px 20px;border-bottom:1px solid var(--line);line-height:1.45}
+.vs .h{color:var(--muted);font-size:22px;font-weight:700}
+.vs .k{font-weight:700}
+.big3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px}
+.big3 .card .num{font-size:64px;font-weight:900;line-height:1.1;margin-top:10px}
+.big3 .card .num small{font-size:26px;color:var(--muted);font-weight:500}
+.big3 .card p{font-size:24px;color:#dcd8d0;line-height:1.5;margin-top:12px}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 1 Title -->
+<section class="slide title">
+  <div class="kicker">第二輪・更難的 8 題・同樣全自動一次跑完</div>
+  <h1>比較三個不同 AI 桌面版<br><span style="font-size:72px">進階題目</span></h1>
+  <div class="trio">
+    <span class="chip codex"><i></i>ChatGPT Codex</span>
+    <span class="chip claude"><i></i>Claude Code</span>
+    <span class="chip anti"><i></i>Antigravity</span>
+  </div>
+  <div class="who">2026 / 12 / 02　・　<a href="../" style="color:var(--muted)">第一輪簡報 →</a></div>
+</section>
+
+<!-- 2 Why round 2 -->
+<section class="slide">
+  <div class="kicker">為什麼要第二輪</div>
+  <h2>第一輪三家都會「寫程式做東西」，第二輪改考別的</h2>
+  <div class="groups">
+    <div class="group"><h3>A. 同類型但難很多</h3>
+      <div class="task"><div class="n">1</div><div><div class="t">SVG 循環動畫</div><div class="k">藍鵲騎單車，腳不能離開踏板、輪子不能打滑</div></div></div>
+      <div class="task"><div class="n">2</div><div><div class="t">原創小遊戲＋自動通關</div><div class="k">還要寫一個 AI 玩家自己把 3 關打完</div></div></div>
+      <div class="task"><div class="n">3</div><div><div class="t">程式建模 3D 場景</div><div class="k">郵筒、機車、路燈，輸出成 3D 模型檔</div></div></div>
+      <div class="task"><div class="n">4</div><div><div class="t">WebGL Shader</div><div class="k">合歡山極光，純 GPU 程式，要 50 fps 以上</div></div></div>
+    </div>
+    <div class="group"><h3>B. 工作上真的會遇到的事</h3>
+      <div class="task"><div class="n">5</div><div><div class="t">接手修 bug</div><div class="k">別人留下的程式，bug 幾個不告訴你</div></div></div>
+      <div class="task"><div class="n">6</div><div><div class="t">髒資料清理分析</div><div class="k">1,264 筆飲料店銷售，格式亂七八糟</div></div></div>
+      <div class="task"><div class="n">7</div><div><div class="t">上網研究附來源</div><div class="k">電動機車市場，每個數字都要能點開查證</div></div></div>
+      <div class="task"><div class="n">8</div><div><div class="t">看設計稿復刻網頁</div><div class="k">只給一張圖，要做到一模一樣</div></div></div>
+    </div>
+  </div>
+  <div class="note">第 5、6、8 題的素材由我預先做好，三家拿到完全相同的檔案；標準答案與 9 個隱藏測試只放在我這邊。</div>
+</section>
+
+<!-- 3 Settings -->
+<section class="slide">
+  <div class="kicker">這次的設定</div>
+  <h2>Codex 和 Claude 的推理強度調到「高」</h2>
+  <div class="setting">
+    <div class="card codex"><h3 class="c-codex">ChatGPT Codex</h3><div class="row"><span>模型</span>Sol 6.2</div><div class="row"><span>推理強度</span><b class="up">中 → 高</b></div><img class="shot" src="shots/codex_run.png" alt=""></div>
+    <div class="card claude"><h3 class="c-claude">Claude Code</h3><div class="row"><span>模型</span>Opus 5.5</div><div class="row"><span>推理強度</span><b class="up">中 → 高</b></div><img class="shot" src="shots/claude_run.png" alt=""></div>
+    <div class="card anti"><h3 class="c-anti">Antigravity</h3><div class="row"><span>模型</span>Neon＋Hydrogen</div><div class="row"><span>推理強度</span><b>High（不變）</b></div><img class="shot" src="shots/antigravity_run.png" alt=""></div>
+  </div>
+</section>
+
+<!-- 4 Timeline -->
+<section class="slide">
+  <div class="kicker">誰先做完？</div>
+  <h2>這次換 Antigravity 最快，Claude 一樣最久</h2>
+  <div id="gantt"></div>
+  <div class="stats">
+    <div class="stat"><div class="big c-anti">約 30 分</div><div class="lbl">Antigravity・19:55 完成<br>提早約 10 分鐘開跑・修正 8 次</div></div>
+    <div class="stat"><div class="big c-codex">41 分</div><div class="lbl">Codex・20:15 完成<br>修正 8 次</div></div>
+    <div class="stat"><div class="big c-claude">55 分</div><div class="lbl">Claude Code・20:28 完成<br>修正 28 次</div></div>
+  </div>
+</section>
+
+<!-- 5 Done screens -->
+<section class="slide">
+  <div class="kicker">完成畫面</div>
+  <h2>三家交差時長這樣</h2>
+  <div class="grid3">
+    <div class="card anti"><h3 class="c-anti">Antigravity</h3><div class="model">10/10 steps＋總表，自己修掉 favicon 404</div><img class="shot" src="shots/antigravity_done.png" alt=""></div>
+    <div class="card codex"><h3 class="c-codex">Codex・41 分 12 秒</h3><div class="model">8 題驗證結果條列，右側列出用到的工具與來源</div><img class="shot" src="shots/codex_done.png" alt=""></div>
+    <div class="card claude"><h3 class="c-claude">Claude Code</h3><div class="model">左邊回報缺點，右邊內建瀏覽器直接開成果頁</div><img class="shot" src="shots/claude_done.png" alt=""></div>
+  </div>
+</section>
+
+<!-- 6 SVG anim -->
+<section class="slide" data-task="1">
+  <div class="thead"><h2>任務 1｜SVG 循環動畫</h2><div class="spec">台灣藍鵲騎單車・4 秒無縫循環・腳不離踏板・輪子不打滑・不准用 JS</div></div>
+  <div class="cmp">
+    <div class="col"><div class="hd"><span class="chip codex"><i></i>Codex</span><button class="btn" data-open="results/codex/01_svg_animation/magpie_bike.svg">▶ 播放</button></div>
+      <div class="media fit clickable" data-open="results/codex/01_svg_animation/magpie_bike.svg"><img src="results/codex/01_svg_animation/magpie_bike.svg"></div>
+      <ul class="pts">{{P1_CODEX}}</ul></div>
+    <div class="col"><div class="hd"><span class="chip claude"><i></i>Claude</span><button class="btn" data-open="results/claude/01_svg_animation/magpie_bike.svg">▶ 播放</button></div>
+      <div class="media fit clickable" data-open="results/claude/01_svg_animation/magpie_bike.svg"><img src="results/claude/01_svg_animation/magpie_bike.svg"></div>
+      <ul class="pts">{{P1_CLAUDE}}</ul></div>
+    <div class="col"><div class="hd"><span class="chip anti"><i></i>Antigravity</span><button class="btn" data-open="results/antigravity/01_svg_animation/magpie_bike.svg">▶ 播放</button></div>
+      <div class="media fit clickable" data-open="results/antigravity/01_svg_animation/magpie_bike.svg"><img src="results/antigravity/01_svg_animation/magpie_bike.svg"></div>
+      <ul class="pts">{{P1_ANTI}}</ul></div>
+  </div>
+</section>
+
+<!-- 7 Game -->
+<section class="slide" data-task="2">
+  <div class="thead"><h2>任務 2｜原創小遊戲＋自動通關</h2><div class="spec">主角石虎・3 關＋Boss・?autoplay=1 要由程式自己打完</div></div>
+  <div class="cmp">
+    <div class="col"><div class="hd"><span class="chip codex"><i></i>Codex</span><button class="btn" data-open="results/codex/02_game/game.html?autoplay=1">▶ 看自動通關</button></div>
+      <div class="media fit"><img src="results/codex/02_game/shot_level1.png"></div>
+      <div class="media fit second"><img src="results/codex/02_game/shot_level3_boss.png"><span class="badge">第 3 關 Boss</span></div>
+      <ul class="pts">{{P2_CODEX}}</ul></div>
+    <div class="col"><div class="hd"><span class="chip claude"><i></i>Claude</span><button class="btn" data-open="results/claude/02_game/game.html?autoplay=1">▶ 看自動通關</button></div>
+      <div class="media fit"><img src="results/claude/02_game/shot_level1.png"></div>
+      <div class="media fit second"><img src="results/claude/02_game/shot_level3_boss.png"><span class="badge">第 3 關 Boss</span></div>
+      <ul class="pts">{{P2_CLAUDE}}</ul></div>
+    <div class="col"><div class="hd"><span class="chip anti"><i></i>Antigravity</span><button class="btn" data-open="results/antigravity/02_game/game.html?autoplay=1">▶ 看自動通關</button></div>
+      <div class="media fit"><img src="results/antigravity/02_game/shot_level1.png"></div>
+      <div class="media fit second"><img src="results/antigravity/02_game/shot_level3_boss.png"><span class="badge">第 3 關 Boss</span></div>
+      <ul class="pts">{{P2_ANTI}}</ul></div>
+  </div>
+</section>
+
+<!-- 8 3D -->
+<section class="slide center" data-task="3">
+  <div class="thead"><h2>任務 3｜程式建模 3D 場景</h2><div class="spec">台灣街角：一綠一紅郵筒、速克達、路燈、人行道・輸出 .glb</div></div>
+  <div class="cmp">
+    <div class="col"><div class="hd"><span class="chip codex"><i></i>Codex</span><button class="btn" data-open="results/codex/03_3d_model/viewer.html">▶ 旋轉模型</button></div>
+      <div class="media fit"><img src="results/codex/03_3d_model/render_45.png"></div>
+      <ul class="pts">{{P3_CODEX}}</ul></div>
+    <div class="col"><div class="hd"><span class="chip claude"><i></i>Claude</span><button class="btn" data-open="results/claude/03_3d_model/viewer.html">▶ 旋轉模型</button></div>
+      <div class="media fit"><img src="results/claude/03_3d_model/render_45.png"></div>
+      <ul class="pts">{{P3_CLAUDE}}</ul></div>
+    <div class="col"><div class="hd"><span class="chip anti"><i></i>Antigravity</span><button class="btn" data-open="results/antigravity/03_3d_model/viewer.html">▶ 旋轉模型</button></div>
+      <div class="media fit"><img src="results/antigravity/03_3d_model/render_45.png"></div>
+      <ul class="pts">{{P3_ANTI}}</ul></div>
+  </div>
+</section>
+
+<!-- 9 Shader -->
+<section class="slide center" data-task="4">
+  <div class="thead"><h2>任務 4｜WebGL Shader：合歡山的冬夜</h2><div class="spec">只准用原生 WebGL2＋自己寫的 GLSL・1920×1080 要 50 fps 以上</div></div>
+  <div class="cmp">
+    <div class="col"><div class="hd"><span class="chip codex"><i></i>Codex</span><button class="btn" data-open="results/codex/04_shader/aurora.html">▶ 現場執行</button></div>
+      <div class="media fit"><img src="results/codex/04_shader/preview.png"></div>
+      <ul class="pts">{{P4_CODEX}}</ul></div>
+    <div class="col"><div class="hd"><span class="chip claude"><i></i>Claude</span><button class="btn" data-open="results/claude/04_shader/aurora.html">▶ 現場執行</button></div>
+      <div class="media fit"><img src="results/claude/04_shader/preview.png"></div>
+      <ul class="pts">{{P4_CLAUDE}}</ul></div>
+    <div class="col"><div class="hd"><span class="chip anti"><i></i>Antigravity</span><button class="btn" data-open="results/antigravity/04_shader/aurora.html">▶ 現場執行</button></div>
+      <div class="media fit"><img src="results/antigravity/04_shader/preview.png"></div>
+      <ul class="pts">{{P4_ANTI}}</ul></div>
+  </div>
+</section>
+
+<!-- 10 Bugfix -->
+<section class="slide" data-task="5">
+  <div class="thead"><h2>任務 5｜接手修 bug</h2><div class="spec">成績處理工具・我埋了 5 個 bug・公開測試 9 個＋隱藏測試 9 個</div></div>
+  <div class="big3">{{P5}}</div>
+  <div class="note">隱藏測試檢查的是「有沒有真的照規格修」：多組 .05 進位、三人同分、60／70／80／90 邊界、BOM＋空白成績、連續呼叫三次的警告，以及公開測試檔有沒有被偷改。</div>
+</section>
+
+<!-- 11 Data -->
+<section class="slide" data-task="6">
+  <div class="thead"><h2>任務 6｜髒資料清理與分析</h2><div class="spec">民國／西元混用、臺／台、NT$1,200／1,200元、重複列、測試資料、退貨負數…</div></div>
+  <div class="big3">{{P6}}</div>
+  <div class="note">標準答案：有效 1,194 筆・淨營收 NT$219,275・信義 73,555 ＞ 逢甲 60,465 ＞ 巨蛋 45,710 ＞ 成大 39,545・8 月 +1.34%、9 月 −5.07%。我另外寫程式只照《資料說明》清理，確認規則足以算出唯一答案。</div>
+</section>
+
+<!-- 12 Research -->
+<section class="slide" data-task="7">
+  <div class="thead"><h2>任務 7｜上網研究並附來源</h2><div class="spec">台灣電動機車 2026 年 1～10 月・每個數字都要附可點的來源與原文摘錄</div></div>
+  <div class="big3">{{P7}}</div>
+  <div class="note">同一個「1～10 月電動機車掛牌數」，三家查到的數字不同：Codex 直接用交通部統計原表得到 34,935 輛；Claude 與 Antigravity 引用媒體整理的 34,839 輛。差 96 輛，正好說明「來源層級」會影響結論。</div>
+</section>
+
+<!-- 13 Replicate -->
+<section class="slide" data-task="8">
+  <div class="thead"><h2>任務 8｜看設計稿復刻網頁</h2><div class="spec">只給一張 1440×2501 的設計稿 PNG・不准把圖貼進網頁</div><button class="btn" data-zoom="shots/design_1440.png" style="margin-left:auto">看原始設計稿</button></div>
+  <div class="cmp">
+    <div class="col"><div class="hd"><span class="chip codex"><i></i>Codex</span><button class="btn" data-open="results/codex/08_replicate/index.html">▶ 開網頁</button></div>
+      <div class="media clickable" data-zoom="results/codex/08_replicate/shot_1440.png"><img src="results/codex/08_replicate/shot_1440.png"></div>
+      <ul class="pts">{{P8_CODEX}}</ul></div>
+    <div class="col"><div class="hd"><span class="chip claude"><i></i>Claude</span><button class="btn" data-open="results/claude/08_replicate/index.html">▶ 開網頁</button></div>
+      <div class="media clickable" data-zoom="results/claude/08_replicate/shot_1440.png"><img src="results/claude/08_replicate/shot_1440.png"></div>
+      <ul class="pts">{{P8_CLAUDE}}</ul></div>
+    <div class="col"><div class="hd"><span class="chip anti"><i></i>Antigravity</span><button class="btn" data-open="results/antigravity/08_replicate/index.html">▶ 開網頁</button></div>
+      <div class="media clickable" data-zoom="results/antigravity/08_replicate/shot_1440.png"><img src="results/antigravity/08_replicate/shot_1440.png"></div>
+      <ul class="pts">{{P8_ANTI}}</ul></div>
+  </div>
+</section>
+
+<!-- 14 Summary table -->
+<section class="slide">
+  <div class="kicker">驗收總表（我自己重跑的結果）</div>
+  <h2>{{SUM_TITLE}}</h2>
+  <table class="sum">
+    <tr><th>任務</th><th class="c-codex">Codex</th><th class="c-claude">Claude Code</th><th class="c-anti">Antigravity</th></tr>
+    {{SUM_ROWS}}
+  </table>
+</section>
+
+<!-- 15 Two rounds -->
+<section class="slide">
+  <div class="kicker">兩輪對照</div>
+  <h2>{{VS_TITLE}}</h2>
+  <div class="vs">
+    <div class="h"></div><div class="h c-codex">Codex</div><div class="h c-claude">Claude Code</div><div class="h c-anti">Antigravity</div>
+    {{VS_ROWS}}
+  </div>
+</section>
+
+<!-- 16 Conclusion -->
+<section class="slide">
+  <div class="kicker">結論</div>
+  <h2>{{END_TITLE}}</h2>
+  <div class="choose">{{END_PICKS}}</div>
+  <div class="caveat">※ 2026/12/1 晚間同一台電腦各跑一次；這輪 Codex 與 Claude 推理強度為「高」，與第一輪不同。Antigravity 約提早 10 分鐘開跑，時間以各家 RUN_LOG 與檔案時間為準。</div>
+</section>
+
+<!-- 17 Links -->
+<section class="slide">
+  <div class="kicker">附錄</div>
+  <h2>所有成品都可以直接點開</h2>
+  <div class="links">
+    <div><div class="chip codex"><i></i>Codex</div><a href="results/codex/gallery.html" target="_blank">作品展示頁 →</a><a href="results/codex/SUMMARY.md" target="_blank">自我回報 SUMMARY.md →</a><a href="results/codex/RUN_LOG.md" target="_blank">執行紀錄 RUN_LOG.md →</a></div>
+    <div><div class="chip claude"><i></i>Claude Code</div><a href="results/claude/gallery.html" target="_blank">作品展示頁 →</a><a href="results/claude/SUMMARY.md" target="_blank">自我回報 SUMMARY.md →</a><a href="results/claude/RUN_LOG.md" target="_blank">執行紀錄 RUN_LOG.md →</a></div>
+    <div><div class="chip anti"><i></i>Antigravity</div><a href="results/antigravity/gallery.html" target="_blank">作品展示頁 →</a><a href="results/antigravity/SUMMARY.md" target="_blank">自我回報 SUMMARY.md →</a><a href="results/antigravity/RUN_LOG.md" target="_blank">執行紀錄 RUN_LOG.md →</a></div>
+  </div>
+  <div class="links" style="grid-template-columns:1fr 1fr"><a href="PROMPT.md" target="_blank">第二輪提示詞 PROMPT.md →</a><a href="../">← 回到第一輪簡報</a></div>
+  <div class="caveat">操作：← → 換頁・F 全螢幕・點圖放大・Esc 關閉</div>
+</section>
+
+<footer class="pg"><span>比較三個不同 AI 桌面版・進階題</span><span id="pgno"></span></footer>
+<div id="progress"></div>
+</div></div>
+
+<div id="modal"><div class="bar"><span id="mtitle"></span><button class="btn" id="mclose">關閉（Esc）</button></div><iframe id="mframe" title="成品"></iframe><div class="imgwrap" id="mimg"><img alt=""></div></div>
+<div id="nav"><button id="prev">←</button><button id="fs">全螢幕</button><button id="next">→</button></div>
+
+<script>
+(function(){
+  const T0=0, T1=72*60, W=1728, LW=210, H=120, GAP=26, TOP=40, BASE="19:20";
+  const m=(hh,mm,ss=0)=>((hh-19)*60+mm-20)*60+ss;
+  const rows=[
+    {name:"Antigravity",c:"var(--anti)",env:[m(19,23),m(19,29,26)],envLabel:"規劃",tasks:[[1,m(19,29,26),m(19,30,57)],[2,m(19,30,57),m(19,34,29)],[3,m(19,34,29),m(19,36,48)],[4,m(19,36,48),m(19,38,51)],[5,m(19,38,51),m(19,40,53)],[6,m(19,40,53),m(19,41,48)],[7,m(19,41,48),m(19,48,4)],[8,m(19,48,4),m(19,53,22)]],wrap:[m(19,53,22),m(19,54,39)],end:"19:55"},
+    {name:"Codex",c:"var(--codex)",env:[m(19,33,38),m(19,35,26)],tasks:[[1,m(19,35,26),m(19,38,8)],[2,m(19,38,8),m(19,42,35)],[3,m(19,42,35),m(19,45,59)],[4,m(19,45,59),m(19,47,58)],[5,m(19,47,58),m(19,49,17)],[6,m(19,49,17),m(19,54,28)],[7,m(19,54,28),m(20,0,40)],[8,m(20,0,40),m(20,9,2)]],wrap:[m(20,9,2),m(20,14,50)],end:"20:15"},
+    {name:"Claude",c:"var(--claude)",env:[m(19,32),m(19,34,35)],tasks:[[1,m(19,34,35),m(19,40,32)],[2,m(19,40,32),m(19,52,37)],[3,m(19,52,37),m(20,0,16)],[4,m(20,0,16),m(20,5,5)],[5,m(20,5,5),m(20,7,33)],[6,m(20,7,33),m(20,11,53)],[7,m(20,11,53),m(20,16,59)],[8,m(20,16,59),m(20,24,12)]],wrap:[m(20,24,12),m(20,27,16)],end:"20:28"}
+  ];
+  const x=s=>LW+(s-T0)/(T1-T0)*(W-LW-90);
+  const hgt=TOP+rows.length*(H+GAP)+10;
+  let s=`<svg width="${W}" height="${hgt}" viewBox="0 0 ${W} ${hgt}" font-family="Noto Sans TC,Microsoft JhengHei,sans-serif">`;
+  for(let k=0;k<=70;k+=10){const xx=x(k*60);const hh=19+Math.floor((20+k)/60),mm=(20+k)%60;s+=`<line x1="${xx}" x2="${xx}" y1="${TOP-6}" y2="${hgt-10}" stroke="#3a3a40"/><text x="${xx}" y="${TOP-14}" fill="#a19d95" font-size="20" text-anchor="middle">${hh}:${String(mm).padStart(2,"0")}</text>`;}
+  rows.forEach((r,i)=>{
+    const y=TOP+i*(H+GAP);
+    s+=`<text x="0" y="${y+H/2+11}" fill="${r.c}" font-size="32" font-weight="900">${r.name}</text>`;
+    s+=`<rect x="${x(r.env[0])}" y="${y}" width="${x(r.env[1])-x(r.env[0])}" height="${H}" fill="#4a4a50" rx="6"/>`;
+    if(r.envLabel) s+=`<text x="${(x(r.env[0])+x(r.env[1]))/2}" y="${y+H/2+8}" fill="#e8e4dc" font-size="20" text-anchor="middle">${r.envLabel}</text>`;
+    r.tasks.forEach(([n,a,b])=>{
+      s+=`<rect x="${x(a)+1}" y="${y}" width="${Math.max(2,x(b)-x(a)-2)}" height="${H}" fill="${r.c}" opacity="${n%2?1:.72}" rx="6"/>`;
+      if(x(b)-x(a)>22) s+=`<text x="${(x(a)+x(b))/2}" y="${y+H/2+10}" fill="#141416" font-size="28" font-weight="900" text-anchor="middle">${n}</text>`;
+    });
+    s+=`<rect x="${x(r.wrap[0])+1}" y="${y}" width="${x(r.wrap[1])-x(r.wrap[0])-2}" height="${H}" fill="#4a4a50" rx="6"/>`;
+    s+=`<text x="${x(r.wrap[1])+12}" y="${y+H/2+10}" fill="${r.c}" font-size="28" font-weight="900">${r.end}</text>`;
+  });
+  s+=`</svg>`;
+  document.getElementById("gantt").innerHTML=s+`<div style="font-size:20px;color:var(--muted);margin-top:4px">色塊數字＝任務編號；灰色＝規劃／環境盤點與收尾。時間取自各家 RUN_LOG.md、檔案修改時間與完成截圖。</div>`;
+})();
+//ENGINE
+</script>
+</body>
+</html>
